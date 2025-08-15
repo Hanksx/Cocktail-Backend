@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: cocktail-manager-backend
+    runtime: node
+    plan: starter
+    region: oregon
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        fromService:
+          type: web
+          name: cocktail-manager-backend
+          property: port
+      - key: CORS_ORIGIN
+        value: "*"
+    scaling:
+      minInstances: 1
+      maxInstances: 3
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
